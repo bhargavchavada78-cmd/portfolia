@@ -34,11 +34,12 @@ section{padding:82px 0;scroll-margin-top:70px}.section-head{margin-bottom:32px}.
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.skill-card h3{margin-bottom:15px;font-size:1.05rem}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{font-size:.8rem;color:#d7ddf2;background:rgba(155,140,255,.1);border:1px solid rgba(155,140,255,.18);padding:6px 10px;border-radius:8px}
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{display:flex;flex-direction:column;min-height:260px}.project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.project-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:rgba(93,225,230,.1);font-size:1.3rem}.project h3{font-size:1.15rem;margin-bottom:8px}.project p{color:var(--muted);font-size:.92rem;flex:1}.project .tags{margin:17px 0}.project-link{color:var(--cyan);font-weight:700;font-size:.9rem}.project-link:hover{text-decoration:underline}
 .timeline{border-left:1px solid rgba(93,225,230,.35);margin-left:9px;padding-left:27px;display:grid;gap:22px}.timeline-item{position:relative}.timeline-item:before{content:"";position:absolute;left:-33px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px rgba(93,225,230,.7)}.timeline-item h3{font-size:1.08rem}.timeline-item .meta{color:var(--cyan);font-size:.85rem;margin:3px 0 7px}.timeline-item p{color:var(--muted);font-size:.92rem}
-.learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.learning-grid .card h3{margin:10px 0}.learning-grid .symbol{font-size:1.5rem}
+.learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.learning-grid .card h3{margin:10px 0}.learning-grid .symbol{font-size:1.5rem;width:48px;height:48px;display:grid;place-items:center;background:rgba(93,225,230,.09);border:1px solid var(--line);border-radius:13px}
+.learning-grid .card{position:relative;overflow:hidden;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.learning-grid .card:hover{transform:translateY(-7px);border-color:rgba(93,225,230,.55);box-shadow:0 15px 40px rgba(0,0,0,.25)}
 .goal{background:linear-gradient(110deg,rgba(122,112,255,.16),rgba(72,203,216,.09));border:1px solid var(--line);border-radius:22px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:25px}.goal p{color:var(--muted);max-width:720px;margin-top:9px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-item{padding:18px;border:1px solid var(--line);background:rgba(16,22,41,.8);border-radius:14px}.contact-item small{display:block;color:var(--muted);margin-bottom:5px}.contact-item a{overflow-wrap:anywhere}.contact-item a:hover{color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.show{opacity:1;transform:translateY(0)}
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:70px 0}.profile-card{max-width:500px}.about-grid{grid-template-columns:1fr}.skills,.learning-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.container{width:min(100% - 28px,var(--max))}.menu{display:block}nav{display:none;position:absolute;top:71px;left:0;right:0;background:#0d1324;padding:18px 22px;flex-direction:column;gap:15px;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{padding:55px 0}.hero p{font-size:1rem}h1{letter-spacing:-1.5px}.skills,.projects,.learning-grid,.contact-grid{grid-template-columns:1fr}section{padding:65px 0}.goal{align-items:flex-start;flex-direction:column}.social{flex-wrap:wrap}}
 </style>
@@ -46,7 +47,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <body>
 <header><div class="container nav">
   <a class="logo" href="#home">BHARGAV<span>.</span></a>
-  <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <nav id="navLinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
 </div></header>
 
@@ -95,10 +96,17 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
     <div class="card skill-card"><h3>Tools & Platforms</h3><div class="tags"><span class="tag">Streamlit</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Google Earth Pro</span><span class="tag">Makesense.ai</span></div></div>
     <div class="card skill-card"><h3>Professional strengths</h3><div class="tags"><span class="tag">Critical Thinking</span><span class="tag">Problem-solving</span><span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Adaptability</span></div></div>
   </div>
+
+<div class="skills">
+    <div class="card skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+<div class="skills">
+    <div class="card skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+<div class="skills">
+    <div class="card skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
 </div></section>
 
 <section id="projects"><div class="container">
-  <div class="section-head"><span class="kicker">Selected work</span><h2>Projects I've built</h2><p>Practical projects where I explore data, machine learning and application development. Repository links open GitHub.</p></div>
+  <div class="section-head"><span class="kicker">Selected work</span><h2>Projects I've built</h2><p>Practical projects exploring machine learning, deep learning, computer vision and AI agent development. Repository links open GitHub.</p></div>
   <div class="projects">
     <article class="card project"><div class="project-top"><span class="project-icon">🎯</span><span class="kicker">01 · Career Tech</span></div><h3>AI Placement Preparation Assistant</h3><p>A student-focused application combining career-domain recommendation, placement probability prediction, skill-gap guidance and resume tools in an interactive Streamlit experience.</p><div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span></div><a class="project-link" href="https://github.com/bhargavchavada78-cmd/AI-PLACEMENT-ASSISTANT" target="_blank" rel="noopener">View GitHub repository ↗</a></article>
     <article class="card project"><div class="project-top"><span class="project-icon">🛰️</span><span class="kicker">02 · Computer Vision</span></div><h3>Satellite Image Slum Segmentation</h3><p>Internship work exploring automated slum detection from satellite imagery. Worked with 1,000+ images, COCO-format annotations and custom UNet, DenseNet-UNet and fine-tuned HRNet models. Resume reports 92.8% peak evaluation accuracy and 88.9% F1 score.</p><div class="tags"><span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">UNet</span><span class="tag">HRNet</span><span class="tag">Streamlit</span></div><span class="project-link">Internship project · Saiket System</span></article>
@@ -106,6 +114,8 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
     <article class="card project"><div class="project-top"><span class="project-icon">🧩</span><span class="kicker">04 · Classification</span></div><h3>Akinator-Style Prediction Model</h3><p>Interactive prediction project using a classification model and a question-based flow, supported by data preprocessing, exploratory analysis and feature engineering.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">Decision Tree</span></div><a class="project-link" href="https://github.com/bhargavchavada78-cmd" target="_blank" rel="noopener">Explore GitHub profile ↗</a></article>
     <article class="card project"><div class="project-top"><span class="project-icon">📈</span><span class="kicker">05 · Predictive ML</span></div><h3>Insurance Prediction System</h3><p>Machine learning project to estimate insurance costs from user demographic features, with data cleaning, exploratory analysis and feature engineering.</p><div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">HTML</span><span class="tag">CSS</span></div><a class="project-link" href="https://github.com/bhargavchavada78-cmd" target="_blank" rel="noopener">Explore GitHub profile ↗</a></article>
     <article class="card project"><div class="project-top"><span class="project-icon">🌱</span><span class="kicker">06 · Agriculture AI</span></div><h3>AI Krushi Mitra</h3><p>A developing agriculture-support project exploring crop-image analysis, machine learning risk prediction, weather context and an NLP-based farmer assistant.</p><div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">NLP</span><span class="tag">SQL</span><span class="tag">Streamlit</span></div><a class="project-link" href="https://github.com/bhargavchavada78-cmd/AI-KRUSHI-MITRA" target="_blank" rel="noopener">View GitHub repository ↗</a></article>
+    <article class="card project"><div class="project-top"><span class="project-icon">🐱</span><span class="kicker">07 · Computer Vision</span></div><h3>Cat & Dog Classification</h3><p>A deep learning image-classification project that identifies whether an uploaded image contains a cat or a dog.</p><div class="tags"><span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">CNN</span><span class="tag">Image Classification</span></div><a class="project-link" href="https://github.com/bhargavchavada78-cmd/CAT-VS-DOG" target="_blank" rel="noopener">View GitHub repository ↗</a></article>
+    <article class="card project"><div class="project-top"><span class="project-icon">🤖</span><span class="kicker">08 · Generative AI</span></div><h3>AI Agent Chatbot</h3><p>A conversational AI project built to explore LLM-powered interactions and AI agent workflows, allowing users to ask questions and receive context-aware responses.</p><div class="tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LLMs</span><span class="tag">AI Agents</span></div><a class="project-link" href="https://github.com/bhargavchavada78-cmd/Chatbot" target="_blank" rel="noopener">View GitHub repository ↗</a></article>
   </div>
 </div></section>
 
@@ -114,20 +124,55 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
   <div class="card"><div class="timeline">
     <div class="timeline-item"><h3>Machine Learning Intern · Saiket System</h3><div class="meta">Satellite image segmentation</div><p>Collected and annotated 1,000+ satellite images, prepared COCO JSON annotations, developed and evaluated segmentation models, and worked on a Streamlit application for generating segmentation masks.</p></div>
     <div class="timeline-item"><h3>Machine Learning Intern · CodSoft</h3><div class="meta">February 2026 – June 2026</div><p>Performed EDA and visualization on spam, churn and fraud datasets; cleaned and preprocessed data with Pandas and NumPy; created visual dashboards and automated repetitive analysis tasks.</p></div>
-    <div class="timeline-item"><h3>Web Intern · Amdox Technologies</h3><div class="meta">October 2025 – November 2025</div><p>Gained early industry exposure through data-driven project work and practical technology experience.</p></div>
+    <div class="timeline-item"><h3>Web Development Intern · Amdox Technologies</h3><div class="meta">October 2025 – November 2025</div><p>Gained early industry exposure through data-driven project work and practical technology experience.</p></div>
+    <div class="timeline-item"><h3>Web Development Intern · Lab Mantix</h3><div class="meta">February 2025</div><p>Worked on web development projects and gained practical experience in building web-based applications.</p></div>
   </div></div>
 </div></section>
 
 <section id="journey"><div class="container">
-  <div class="section-head"><span class="kicker">Growth mindset</span><h2>My learning journey</h2><p>Building a strong foundation while currently exploring NLP, AI agents, LangChain and LangGraph.</p></div>
+  <div class="section-head"><span class="kicker">Growth mindset</span><h2>My Journey into Artificial Intelligence</h2><p>From exploring web development to discovering my interest in Artificial Intelligence, Machine Learning and intelligent applications.</p></div>
   <div class="learning-grid">
-    <div class="card"><div class="symbol">🐍</div><h3>Programming & Data</h3><p>Strengthening Python, SQL, data structures, data cleaning, analysis and visualization.</p></div>
-    <div class="card"><div class="symbol">📊</div><h3>Machine Learning</h3><p>Practicing preprocessing, feature engineering, model selection, evaluation and prediction.</p></div>
-    <div class="card"><div class="symbol">🧠</div><h3>Deep Learning & AI</h3><p>Learning neural networks, deep learning, computer vision and practical AI application development.</p></div>
-    <div class="card"><div class="symbol">🤖</div><h3>NLP & AI Agents</h3><p>Currently learning NLP, LangChain and LangGraph to understand how AI agents, tools and multi-step workflows are built.</p></div>
-    <div class="card"><div class="symbol">🗄️</div><h3>SQL & Web Development</h3><p>Building my foundation in SQL and beginning web development. These are currently in the early learning stage.</p></div>
+    <div class="card"><div class="symbol">🌐</div><h3>01. Started with Web Development</h3><p>My learning journey started with HTML and CSS. I explored how websites are designed and developed. Along the way, I realised that web development was not the direction I wanted to pursue, and I became more interested in Artificial Intelligence and working with data.</p></div>
+    <div class="card"><div class="symbol">📊</div><h3>02. Machine Learning</h3><p>I moved into Machine Learning, learning Python, data preprocessing, exploratory data analysis, feature engineering, algorithms and model evaluation.</p></div>
+    <div class="card"><div class="symbol">🧠</div><h3>03. Deep Learning</h3><p>Expanded my knowledge into neural networks, TensorFlow, Keras, computer vision and deep learning architectures through practical projects.</p></div>
+    <div class="card"><div class="symbol">💬</div><h3>04. Natural Language Processing</h3><p>Explored NLP concepts, text processing and how machines understand and process human language.</p></div>
+    <div class="card"><div class="symbol">🗄️</div><h3>05. SQL & Database Management</h3><p>Learned SQL and database concepts to work with structured information and support data-driven applications.</p></div>
+    <div class="card"><div class="symbol">🤖</div><h3>06. AI Agents & LLMs</h3><p>Currently exploring LangChain, LangGraph, Large Language Models, tools and agent workflows to build intelligent applications and multi-step systems.</p></div>
   </div>
 </div></section>
 
 <section><div class="container"><div class="goal">
-  <div><span class="kicker">Where I'm heading</span><h2>Career goal</h2><p>My career goal is to become an AI Engineer with strong skills in Machin
+  <div><span class="kicker">Where I'm heading</span><h2>Career goal</h2><p>My career goal is to become an AI Engineer with strong skills in Machine Learning, Deep Learning, NLP and AI Agents. I want to build useful, reliable intelligent applications that solve real-world problems.</p></div>
+  <a class="btn primary" href="#contact">Let's connect ↗</a>
+</div></div></section>
+
+<section id="contact"><div class="container">
+  <div class="section-head"><span class="kicker">Get in touch</span><h2>Let's connect</h2><p>I'm open to learning opportunities, collaborations and conversations about AI, Machine Learning and technology.</p></div>
+  <div class="contact-grid">
+    <div class="contact-item"><small>Email</small><a href="mailto:bhargavchavada78@gmail.com">bhargavchavada78@gmail.com</a></div>
+    <div class="contact-item"><small>LinkedIn</small><a href="https://www.linkedin.com/in/bhargav144" target="_blank" rel="noopener">linkedin.com/in/bhargav144 ↗</a></div>
+    <div class="contact-item"><small>GitHub</small><a href="https://github.com/bhargavchavada78-cmd" target="_blank" rel="noopener">github.com/bhargavchavada78-cmd ↗</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="container footer-inner"><span>© 2026 Bhargav Chavda. All rights reserved.</span><span>Built with curiosity and a passion for AI.</span></div></footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+</body>
+</html>
